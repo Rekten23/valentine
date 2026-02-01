@@ -11,7 +11,7 @@
       justify-content: center;
       align-items: center;
       background: linear-gradient(135deg, #ff758c, #ff7eb3);
-      font-family: 'Arial', sans-serif;
+      font-family: Arial, sans-serif;
       overflow: hidden;
     }
 
@@ -21,38 +21,35 @@
       border-radius: 20px;
       text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      max-width: 350px;
+      width: 320px;
     }
 
     h1 {
       color: #ff4d6d;
-      margin-bottom: 10px;
-    }
-
-    p {
-      color: #444;
-      font-size: 18px;
     }
 
     button {
-      margin-top: 20px;
-      padding: 12px 25px;
+      padding: 12px 22px;
       font-size: 18px;
       border: none;
       border-radius: 30px;
       cursor: pointer;
-      background: #ff4d6d;
-      color: white;
-      transition: transform 0.2s;
+      margin: 10px;
     }
 
-    button:hover {
-      transform: scale(1.1);
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ccc;
+      position: absolute;
     }
 
     .heart {
       position: absolute;
-      color: rgba(255,255,255,0.7);
+      color: rgba(255,255,255,0.8);
       font-size: 20px;
       animation: float 6s infinite;
     }
@@ -62,9 +59,7 @@
         transform: translateY(100vh) scale(0.5);
         opacity: 0;
       }
-      50% {
-        opacity: 1;
-      }
+      50% { opacity: 1; }
       100% {
         transform: translateY(-10vh) scale(1.2);
         opacity: 0;
@@ -76,19 +71,28 @@
 
   <div class="card">
     <h1>Hey ❤️</h1>
-    <p>I was wondering…</p>
+    <p>Be honest…</p>
     <h2>Will you be my Valentine?</h2>
-    <button onclick="yesClicked()">YES 💖</button>
+    <button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 💀</button>
   </div>
 
   <script>
     function yesClicked() {
       document.body.innerHTML = `
         <div style="text-align:center;color:white;">
-          <h1>YAY!!! 🎉💘</h1>
-          <p style="font-size:22px;">Best decision ever.</p>
+          <h1>YAYYY 🎉💘</h1>
+          <p style="font-size:22px;">I knew it 😌</p>
         </div>
       `;
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
     }
 
     function createHeart() {
@@ -98,10 +102,7 @@
       heart.style.left = Math.random() * 100 + "vw";
       heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
       document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 6000);
+      setTimeout(() => heart.remove(), 6000);
     }
 
     setInterval(createHeart, 300);
